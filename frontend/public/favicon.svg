@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#EC4899;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#06B6D4;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle with gradient -->
+  <circle cx="16" cy="16" r="15" fill="url(#grad1)" stroke="#1E293B" stroke-width="1"/>
+  
+  <!-- Theater mask (happy face) -->
+  <path d="M10 12 Q12 10 14 12 Q16 14 18 12 Q20 10 22 12" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+  
+  <!-- Eyes -->
+  <circle cx="12" cy="13" r="1.5" fill="white"/>
+  <circle cx="20" cy="13" r="1.5" fill="white"/>
+  
+  <!-- Smile -->
+  <path d="M10 20 Q16 25 22 20" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+  
+  <!-- Sparkle -->
+  <path d="M6 8 L7 6 L8 8 L7 10 Z" fill="#FDE047"/>
+  <circle cx="25" cy="7" r="1" fill="#FDE047"/>
+  <path d="M24 22 L25 20 L26 22 L25 24 Z" fill="#FDE047"/>
+</svg>

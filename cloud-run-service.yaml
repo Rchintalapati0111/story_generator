@@ -1,0 +1,44 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: storylab-ai-backend
+  annotations:
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/execution-environment: gen2
+        run.googleapis.com/memory: "2Gi"
+        run.googleapis.com/cpu: "2"
+        run.googleapis.com/max-scale: "10"
+        run.googleapis.com/min-scale: "1"
+        run.googleapis.com/timeout: "900s"
+    spec:
+      containerConcurrency: 10
+      serviceAccountName: storylab-ai-service@storylab-ai-1756090137.iam.gserviceaccount.com
+      containers:
+      - image: gcr.io/storylab-ai-1756090137/storylab-ai-backend:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: OPENAI_API_KEY
+          value: ""
+        - name: ELEVENLABS_API_KEY
+          value: ""
+        - name: ENVIRONMENT
+          value: "production"
+        resources:
+          limits:
+            memory: "2Gi"
+            cpu: "2000m"
+          requests:
+            memory: "1Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 60
+          timeoutSeconds: 10
+          periodSeconds: 30
